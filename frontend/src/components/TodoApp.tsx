@@ -366,7 +366,7 @@ function TodoApp() {
   const todoCounts = {
     all: todos.filter(t => !t.archived).length,
     active: todos.filter(t => !t.completed && !t.archived).length,
-    completed: todos.filter(t => t.completed && !t.archived).length,
+    completed: todos.filter(t => t.completed).length,
     archived: todos.filter(t => t.archived).length,
     overdue: todos.filter(t => {
       const isOverdue = t.due_date && new Date(t.due_date) < new Date() && !t.completed && !t.archived;

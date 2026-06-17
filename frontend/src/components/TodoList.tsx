@@ -25,7 +25,7 @@ const TodoList = ({
       case 'active':
         return !todo.completed && !todo.archived;
       case 'completed':
-        return todo.completed && !todo.archived;
+        return todo.completed;
       case 'archived':
         return todo.archived;
       case 'overdue':
