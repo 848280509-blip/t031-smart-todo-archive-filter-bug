@@ -355,6 +355,26 @@ function TodoApp() {
     }
   };
 
+  const handleArchiveCompleted = async () => {
+    const completedTodos = todos.filter(t => t.completed);
+    if (completedTodos.length === 0) return;
+
+    try {
+      const archivedTodos = await Promise.all(
+        completedTodos.map(todo =>
+          makeApiCall(`/todos/${todo.id}`, {
+            method: 'PUT',
+            body: JSON.stringify({ ...todo, archived: true }),
+          }, 'archive_todo')
+        )
+      );
+      setTodos(todos.map(todo => archivedTodos.find((archived: Todo) => archived.id === todo.id) ?? todo));
+      addSuccessToast('Completed todos archived successfully!');
+    } catch (error) {
+      console.error('Failed to archive completed todos:', error);
+    }
+  };
+
   // Filter todos based on search query (backend already filters by user)
   const filteredTodos = todos.filter(todo =>
     todo.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -432,6 +452,7 @@ function TodoApp() {
         <FilterTabs
           currentFilter={filter}
           onFilterChange={setFilter}
+          onArchiveCompleted={handleArchiveCompleted}
           todoCounts={todoCounts}
         />
 

@@ -1,6 +1,7 @@
 interface FilterTabsProps {
   currentFilter: 'all' | 'active' | 'completed' | 'archived' | 'overdue';
   onFilterChange: (filter: 'all' | 'active' | 'completed' | 'archived' | 'overdue') => void;
+  onArchiveCompleted: () => void;
   todoCounts: {
     all: number;
     active: number;
@@ -13,6 +14,7 @@ interface FilterTabsProps {
 const FilterTabs = ({
   currentFilter,
   onFilterChange,
+  onArchiveCompleted,
   todoCounts
 }: FilterTabsProps) => {
   const tabs = [
@@ -58,6 +60,14 @@ const FilterTabs = ({
             </span>
           </button>
         ))}
+        {todoCounts.completed > 0 && (
+          <button
+            onClick={onArchiveCompleted}
+            className="ml-auto flex-shrink-0 px-3 sm:px-4 py-3 sm:py-4 text-sm font-medium text-orange-600 dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-900/20 min-h-[52px]"
+          >
+            Archive completed
+          </button>
+        )}
       </div>
     </div>
   );
